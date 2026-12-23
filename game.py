@@ -233,7 +233,7 @@ def get_shape():
 
 
 def draw_text_middle(text, size, color, surface):
-    font = pygame.font.SysFont('comicsans', size, bold=True)
+    font = pygame.font.Font(None, size)
     label = font.render(text, 1, color)
 
     surface.blit(label, (top_left_x + play_width/2 - (label.get_width() / 2),
@@ -277,7 +277,7 @@ def clear_rows(grid, locked):
         return 0
 
 def draw_next_shape(shape, surface):
-    font = pygame.font.SysFont('comicsans', 30)
+    font = pygame.font.Font(None, 30)
     label = font.render('Next Shape', 1, (255, 255, 255))
 
     sx = top_left_x + play_width + 50
@@ -297,7 +297,7 @@ def draw_next_shape(shape, surface):
 class Button(object):
     # 按钮类
     def __init__(self, text, color, x=None, y=None, **kwargs):
-        font = pygame.font.SysFont('comicsans', 30)
+        font = pygame.font.Font(None, 30)
         self.surface = font.render(text, True, color)
         self.WIDTH = self.surface.get_width()
         self.HEIGHT = self.surface.get_height()
@@ -327,7 +327,7 @@ pause_button = Button('Pause', (255, 255, 255), sx, 550)
 def draw_window(surface, score):
     surface.fill((0, 0, 0))
     # 绘制得分
-    font = pygame.font.SysFont('comicsans', 60)
+    font = pygame.font.Font(None, 60)
     label = font.render('Score:{:.2f}'.format(score), 1, (255, 255, 255))
 
     surface.blit(label, (top_left_x + play_width /
